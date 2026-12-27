@@ -25,10 +25,10 @@ model.eval()
 
 print("GPT model initialized successfully!")
 
-print(f"Embedding dropout: {model.drop_emb.p}")
-print(f"Shortcut dropout: {model.trf_blocks[0].drop_shortcut.p}")
-print(f"Attention dropout: {model.trf_blocks[0].att.dropout.p}")
+#print(f"Embedding dropout: {model.drop_emb.p}")
+#print(f"Shortcut dropout: {model.trf_blocks[0].drop_shortcut.p}")
+#print(f"Attention dropout: {model.trf_blocks[0].att.dropout.p}")
 
-total_params = sum(p.numel() for p in model.parameters())
+#total_params = sum(p.numel() for p in model.parameters())
 
-print(f"Total parameters: {total_params:,}")
+#print(f"Total parameters: {total_params:,}")
