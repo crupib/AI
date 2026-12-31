@@ -22,15 +22,21 @@ def softmax_with_temperature(logits, temperature):
     return torch.softmax(scaled_logits, dim=0)
 
 def print_sampled_tokens(probas):
+
     torch.manual_seed(123)
-    print("\nSampling 1,000 tokens from the distribution:")
-    sample = [torch.multinomial(probas, num_samples=1).item()
-             for i in range(1_000)]
+
+    sample = [
+        torch.multinomial(probas, num_samples=1).item()
+        for i in range(1_000)
+    ]
+
     sampled_ids = torch.bincount(
-     torch.tensor(sample),
-     minlength=len(vocab)
-  )
+        torch.tensor(sample),
+        minlength=len(vocab)
+    )
+
     for i, freq in enumerate(sampled_ids):
+
         print(f"{freq} x {inverse_vocab[i]}")
 
 
@@ -57,8 +63,8 @@ def main():
                 for T in temperatures]
     for T, probabilities in zip(
         temperatures, scaled_probas):
-         print(f"\nTemperature = {T}")
-    print_sampled_tokens(probabilities)
+        print(f"\nTemperature = {T}")
+        print_sampled_tokens(probabilities)
     x = torch.arange(len(vocab))
     bar_width = 0.15
     fig, ax = plt.subplots(figsize=(5, 3))
